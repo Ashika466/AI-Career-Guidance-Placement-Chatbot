@@ -1,0 +1,91 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Career Guidance Assistant</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+<body>
+
+    <div class="app-container">
+
+        <aside class="sidebar">
+            <h2>CareerAI</h2>
+            <p class="sidebar-description">
+                Your placement preparation partner
+            </p>
+
+            <button id="new-chat">+ New Chat</button>
+
+            <div class="sidebar-note">
+                <p>Prepare for your future</p>
+                <small>Learn. Practice. Grow.</small>
+            </div>
+        </aside>
+
+        <main class="chat-section">
+
+            <header class="chat-header">
+                <div>
+                    <h1>AI Career Guidance</h1>
+                    <p>Your personal placement assistant</p>
+                </div>
+                <span class="status">● Ready</span>
+            </header>
+
+            <section id="chat-messages" class="chat-messages"
+                     aria-live="polite">
+
+                <div class="welcome">
+                    <div class="welcome-icon">✦</div>
+                    <h2>Welcome to CareerAI!</h2>
+                    <p>
+                        I'm here to help you prepare for placements.
+                        What would you like to learn today?
+                    </p>
+
+                    <div class="suggestions">
+                        <button class="suggestion">
+                            How should I start learning Java?
+                        </button>
+                        <button class="suggestion">
+                            Give me a DSA study plan
+                        </button>
+                        <button class="suggestion">
+                            How do I prepare for interviews?
+                        </button>
+                        <button class="suggestion">
+                            Help me improve my resume
+                        </button>
+                    </div>
+                </div>
+
+            </section>
+
+            <form id="chat-form" class="chat-form">
+                <textarea
+                    id="message-input"
+                    placeholder="Ask about Java, DSA, placements..."
+                    rows="1"
+                    maxlength="2000"
+                    aria-label="Your message"
+                    required
+                ></textarea>
+
+                <button type="submit" id="send-button">
+                    Send ↑
+                </button>
+            </form>
+
+            <p class="privacy-note">
+                Don't enter passwords, API keys, or sensitive personal data.
+            </p>
+
+        </main>
+    </div>
+
+    <script src="/static/script.js"></script>
+</body>
+</html>

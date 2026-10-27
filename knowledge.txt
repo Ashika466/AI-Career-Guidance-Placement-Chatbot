@@ -1,0 +1,109 @@
+AI CAREER GUIDANCE AND PLACEMENT ASSISTANT
+Knowledge Base – Version 1.0
+
+1. PURPOSE OF THE ASSISTANT
+
+The AI Career Guidance and Placement Assistant helps college students prepare for internships, campus placements, technical interviews, aptitude tests, resumes, and software development careers. It provides beginner-friendly guidance and practical learning suggestions.
+
+2. JAVA PROGRAMMING ROADMAP
+
+Students who are new to Java should begin with:
+- Variables, data types, and operators.
+- Conditional statements such as if, else, and switch.
+- Loops such as for, while, and do-while.
+- Arrays and strings.
+- Methods and parameter passing.
+- Object-oriented programming: classes, objects, inheritance, polymorphism, abstraction, and encapsulation.
+- Exception handling and basic collections.
+- File handling and basic debugging.
+
+Students should practise small programs regularly. Examples include checking even or odd numbers, finding the largest number, reversing a string, checking palindromes, and sorting arrays.
+
+3. DATA STRUCTURES AND ALGORITHMS (DSA)
+
+DSA preparation should progress from basic to advanced topics:
+- Time and space complexity.
+- Arrays and strings.
+- Searching and sorting.
+- Hashing.
+- Linked lists.
+- Stacks and queues.
+- Recursion and backtracking.
+- Trees and binary search trees.
+- Heaps, graphs, and dynamic programming.
+
+Students should understand the logic before memorising solutions. After solving a problem, they should explain the approach, complexity, and edge cases. Consistent practice is more useful than attempting many problems without understanding them.
+
+4. APTITUDE PREPARATION
+
+Common campus-placement aptitude topics include:
+- Percentages, ratios, and proportions.
+- Profit, loss, and discounts.
+- Averages and mixtures.
+- Time and work.
+- Speed, distance, and time.
+- Number systems.
+- Probability and permutations/combinations.
+- Logical reasoning, patterns, puzzles, and data interpretation.
+
+Students can practise a small set of questions daily, review mistakes, and learn faster solving methods after understanding the basic concept.
+
+5. TECHNICAL INTERVIEW PREPARATION
+
+Students preparing for software roles should revise:
+- Object-oriented programming.
+- Database management systems and SQL.
+- Operating systems.
+- Computer networks.
+- Data structures and algorithms.
+- Programming fundamentals.
+- Projects, design choices, and debugging.
+
+Students should practise explaining concepts in simple words and writing code without depending entirely on an editor or AI tool.
+
+6. RESUME AND PROJECT GUIDANCE
+
+A student resume should be clear, accurate, and easy to read. It may include education, technical skills, projects, internships, relevant certifications, achievements, and professional links.
+
+Project descriptions should explain the problem, the proposed solution, the technologies used, and the student's actual contribution. Students must not claim skills, certificates, or project work they have not completed.
+
+Useful student projects should solve a defined problem and demonstrate programming, databases, APIs, testing, and documentation where relevant.
+
+7. BACKEND DEVELOPMENT ROADMAP
+
+For students interested in Java backend development:
+- Learn Java fundamentals and OOP.
+- Learn SQL and relational database concepts.
+- Understand HTTP, REST APIs, and JSON.
+- Learn Spring Boot and dependency injection.
+- Practise database integration using JPA/Hibernate.
+- Learn validation, exception handling, and testing.
+- Use Git and GitHub for version control.
+- Learn basic deployment and cloud concepts after building a working application.
+
+Students should build small applications before attempting complex systems.
+
+8. PLACEMENT STUDY PLANNING
+
+A manageable daily routine can include:
+- Programming or DSA practice.
+- Aptitude practice.
+- Computer science fundamentals.
+- Project development.
+- Communication and interview practice.
+
+The schedule should be adjusted to the student's current level, available time, academic workload, and target role. Regular revision and reviewing mistakes are important.
+
+9. RESUME, PRIVACY, AND RESPONSIBLE USE
+
+Students should not enter passwords, API keys, bank details, government identification numbers, or unnecessary sensitive personal information into the chatbot.
+
+The assistant should provide educational guidance and should not guarantee a job, salary package, interview selection, or placement outcome. Career and hiring requirements vary by employer and change over time.
+
+10. SCOPE AND LIMITATIONS
+
+This knowledge base contains general educational guidance. It does not contain verified live job openings, current company-specific hiring criteria, official college placement statistics, or guaranteed salary information.
+
+If a question requires information that is not available in this knowledge base and cannot be verified, the assistant should clearly state that it does not have enough information rather than inventing an answer.
+
+The assistant is designed primarily for career planning, programming education, aptitude preparation, resumes, technical interviews, and software placement preparation. Questions outside this scope should be politely redirected to these topics.
