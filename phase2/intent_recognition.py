@@ -2,6 +2,11 @@
 import re
 
 INTENT_KEYWORDS = {
+    "greeting": [
+        "hi", "hii", "hello", "hey",
+        "good morning", "good afternoon", "good evening"
+    ],
+
     "java": ["java", "oops", "class", "object", "inheritance"],
     "dsa": ["dsa", "array", "string", "linked list", "tree", "graph"],
     "sql": ["sql", "database", "query", "mysql"],
@@ -15,10 +20,20 @@ INTENT_KEYWORDS = {
 def recognize_intent(message):
     message = message.lower()
     message = re.sub(r"[^a-z0-9\s]", " ", message)
+    message = re.sub(r"\s+", " ", message).strip()
+
+    # Check greetings first
+    greeting_words = INTENT_KEYWORDS["greeting"]
+
+    if message in greeting_words:
+        return "greeting"
 
     scores = {}
 
     for intent, keywords in INTENT_KEYWORDS.items():
+        if intent == "greeting":
+            continue
+
         scores[intent] = sum(
             1 for keyword in keywords
             if keyword in message

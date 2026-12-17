@@ -1,3 +1,4 @@
+
 import re
 
 from phase2.intent_recognition import recognize_intent
@@ -24,168 +25,54 @@ class DialogueManager:
         self.student = "student"
         self.student_facts = []
 
-        # Skill recognition keywords
         self.skill_keywords = {
             "java_oops": [
-                "oop",
-                "oops",
-                "java oops",
+                "oop", "oops", "java oops",
                 "object oriented programming",
                 "object-oriented programming",
-                "inheritance",
-                "polymorphism",
-                "encapsulation",
-                "abstraction",
+                "inheritance", "polymorphism",
+                "encapsulation", "abstraction",
             ],
-
             "collections": [
-                "collections",
-                "collection framework",
-                "arraylist",
-                "hashmap",
-                "hash map",
+                "collections", "collection framework",
+                "arraylist", "hashmap", "hash map",
             ],
-
-            "variables": [
-                "variables",
-                "variable",
-            ],
-
-            "loops": [
-                "loops",
-                "loop",
-                "for loop",
-                "while loop",
-                "do while",
-            ],
-
-            "methods": [
-                "methods",
-                "method",
-                "functions",
-                "function",
-            ],
-
+            "variables": ["variables", "variable"],
+            "loops": ["loops", "loop", "for loop", "while loop", "do while"],
+            "methods": ["methods", "method", "functions", "function"],
             "exception_handling": [
-                "exception handling",
-                "exceptions",
-                "exception",
+                "exception handling", "exceptions", "exception",
             ],
-
-            "arrays": [
-                "arrays",
-                "array",
-            ],
-
-            "strings": [
-                "strings",
-                "string",
-            ],
-
-            "linked_lists": [
-                "linked lists",
-                "linked list",
-            ],
-
-            "stacks": [
-                "stacks",
-                "stack",
-            ],
-
-            "queues": [
-                "queues",
-                "queue",
-            ],
-
-            "trees": [
-                "trees",
-                "tree",
-            ],
-
-            "graphs": [
-                "graphs",
-                "graph",
-            ],
-
+            "arrays": ["arrays", "array"],
+            "strings": ["strings", "string"],
+            "linked_lists": ["linked lists", "linked list"],
+            "stacks": ["stacks", "stack"],
+            "queues": ["queues", "queue"],
+            "trees": ["trees", "tree"],
+            "graphs": ["graphs", "graph"],
             "select_queries": [
-                "select queries",
-                "select query",
-                "sql select",
-                "select",
+                "select queries", "select query", "sql select", "select",
             ],
-
-            "joins": [
-                "joins",
-                "join",
-                "sql joins",
-                "sql join",
-            ],
-
-            "subqueries": [
-                "subqueries",
-                "subquery",
-            ],
-
-            "group_by": [
-                "group by",
-            ],
-
-            "percentages": [
-                "percentages",
-                "percentage",
-            ],
-
-            "profit_loss": [
-                "profit and loss",
-                "profit loss",
-            ],
-
-            "time_work": [
-                "time and work",
-            ],
-
-            "logical_reasoning": [
-                "logical reasoning",
-            ],
-
-            "verbal_reasoning": [
-                "verbal reasoning",
-            ],
-
-            "communication": [
-                "communication",
-                "communication skills",
-            ],
-
+            "joins": ["joins", "join", "sql joins", "sql join"],
+            "subqueries": ["subqueries", "subquery"],
+            "group_by": ["group by"],
+            "percentages": ["percentages", "percentage"],
+            "profit_loss": ["profit and loss", "profit loss"],
+            "time_work": ["time and work"],
+            "logical_reasoning": ["logical reasoning"],
+            "verbal_reasoning": ["verbal reasoning"],
+            "communication": ["communication", "communication skills"],
             "self_introduction": [
-                "self introduction",
-                "self-introduction",
-                "self intro",
+                "self introduction", "self-introduction", "self intro",
             ],
-
-            "projects": [
-                "projects",
-                "project",
-            ],
-
-            "technical_skills": [
-                "technical skills",
-                "technical skill",
-            ],
-
+            "projects": ["projects", "project"],
+            "technical_skills": ["technical skills", "technical skill"],
             "education_details": [
-                "education details",
-                "educational details",
-                "education",
+                "education details", "educational details", "education",
             ],
-
-            "problem_solving": [
-                "problem solving",
-                "problem-solving",
-            ],
+            "problem_solving": ["problem solving", "problem-solving"],
         }
 
-        # Readiness goals
         self.goals = {
             "java": "java_ready",
             "dsa": "dsa_ready",
@@ -195,7 +82,6 @@ class DialogueManager:
             "resume": "resume_ready",
         }
 
-        # Human-readable skill names
         self.skill_names = {
             "java_oops": "Java OOP concepts",
             "collections": "Java Collections",
@@ -203,7 +89,6 @@ class DialogueManager:
             "loops": "Loops",
             "methods": "Methods",
             "exception_handling": "Exception handling",
-
             "arrays": "Arrays",
             "strings": "Strings",
             "linked_lists": "Linked Lists",
@@ -211,18 +96,15 @@ class DialogueManager:
             "queues": "Queues",
             "trees": "Trees",
             "graphs": "Graphs",
-
             "select_queries": "SQL SELECT queries",
             "joins": "SQL JOIN operations",
             "subqueries": "SQL subqueries",
             "group_by": "SQL GROUP BY",
-
             "percentages": "Percentages",
             "profit_loss": "Profit and Loss",
             "time_work": "Time and Work",
             "logical_reasoning": "Logical Reasoning",
             "verbal_reasoning": "Verbal Reasoning",
-
             "communication": "Communication skills",
             "self_introduction": "Self Introduction",
             "projects": "Projects",
@@ -231,292 +113,177 @@ class DialogueManager:
             "problem_solving": "Problem Solving",
         }
 
-        # Skills belonging to each assessment area
         self.skill_areas = {
             "java": [
-                "java_oops",
-                "collections",
-                "variables",
-                "loops",
-                "methods",
-                "exception_handling",
+                "java_oops", "collections", "variables",
+                "loops", "methods", "exception_handling",
             ],
-
             "dsa": [
-                "arrays",
-                "strings",
-                "linked_lists",
-                "stacks",
-                "queues",
-                "trees",
-                "graphs",
+                "arrays", "strings", "linked_lists",
+                "stacks", "queues", "trees", "graphs",
             ],
-
             "sql": [
-                "select_queries",
-                "joins",
-                "subqueries",
-                "group_by",
+                "select_queries", "joins", "subqueries", "group_by",
             ],
-
             "aptitude": [
-                "percentages",
-                "profit_loss",
-                "time_work",
-                "logical_reasoning",
-                "verbal_reasoning",
+                "percentages", "profit_loss", "time_work",
+                "logical_reasoning", "verbal_reasoning",
             ],
-
             "interview": [
-                "communication",
-                "self_introduction",
-                "problem_solving",
-                "java_oops",
-                "collections",
-                "arrays",
-                "strings",
-                "linked_lists",
-                "select_queries",
-                "joins",
+                "communication", "self_introduction",
+                "problem_solving", "java_oops", "collections",
+                "arrays", "strings", "linked_lists",
+                "select_queries", "joins",
             ],
-
             "resume": [
-                "projects",
-                "technical_skills",
-                "education_details",
+                "projects", "technical_skills", "education_details",
             ],
         }
 
-        # Assessment-area keywords
         self.area_keywords = {
-            "java": [
-                "java",
-                "core java",
-            ],
-
+            "java": ["java", "core java"],
             "dsa": [
-                "dsa",
-                "data structures",
-                "data structure",
-                "algorithms",
+                "dsa", "data structures", "data structure", "algorithms",
             ],
-
-            "sql": [
-                "sql",
-                "database",
-                "databases",
-            ],
-
+            "sql": ["sql", "database", "databases"],
             "aptitude": [
-                "aptitude",
-                "quantitative aptitude",
-                "quant",
+                "aptitude", "quantitative aptitude", "quant",
             ],
-
             "interview": [
-                "interview",
-                "technical interview",
-                "hr interview",
+                "interview", "technical interview", "hr interview",
             ],
-
-            "resume": [
-                "resume",
-                "cv",
-                "curriculum vitae",
-            ],
-
+            "resume": ["resume", "cv", "curriculum vitae"],
             "career": [
-                "placement guidance",
-                "placement",
-                "career guidance",
-                "career advice",
+                "placement guidance", "placement",
+                "career guidance", "career advice",
             ],
         }
 
-    # --------------------------------------------------
     # WORD / PHRASE MATCHING
-    # --------------------------------------------------
 
     @staticmethod
     def contains_phrase(message, phrase):
         phrase = phrase.lower().strip()
-
-        pattern = (
-            r"(?<!\w)"
-            + re.escape(phrase)
-            + r"(?!\w)"
-        )
-
+        pattern = r"(?<!\w)" + re.escape(phrase) + r"(?!\w)"
         return re.search(pattern, message) is not None
 
-    # --------------------------------------------------
     # DETECT ASSESSMENT AREA
-    # --------------------------------------------------
 
     def detect_area(self, message):
-
         message = message.lower()
-
         matches = []
 
         for area, phrases in self.area_keywords.items():
-
             for phrase in phrases:
-
                 if self.contains_phrase(message, phrase):
-
-                    matches.append(
-                        (len(phrase), area)
-                    )
+                    matches.append((len(phrase), area))
 
         if matches:
-
             matches.sort(reverse=True)
-
             return matches[0][1]
 
         intent = recognize_intent(message)
 
         if intent in self.goals:
-
             return intent
 
         if intent == "career":
-
             return "career"
 
         return None
 
-    # --------------------------------------------------
     # IDENTIFY STUDENT SKILLS
-    # --------------------------------------------------
 
     def add_student_facts(self, message):
-
         message = message.lower()
-
         detected_skills = []
 
         for skill, keywords in self.skill_keywords.items():
-
             for keyword in keywords:
-
                 if self.contains_phrase(message, keyword):
-
                     detected_skills.append(skill)
 
-                    fact = (
-                        "knows",
-                        self.student,
-                        skill,
-                    )
+                    fact = ("knows", self.student, skill)
 
                     if fact not in self.student_facts:
-
                         self.student_facts.append(fact)
 
                     break
 
         return detected_skills
 
-    # --------------------------------------------------
     # IDENTIFY AREA FROM SKILLS
-    # --------------------------------------------------
 
     def detect_skill_area(self, skills):
-
         areas_found = []
 
         for area, area_skills in self.skill_areas.items():
-
-            if any(
-                skill in area_skills
-                for skill in skills
-            ):
-
+            if any(skill in area_skills for skill in skills):
                 areas_found.append(area)
 
         if len(areas_found) == 1:
-
             return areas_found[0]
 
-        selected_area = self.context.get(
-            "last_intent"
-        )
+        selected_area = self.context.get("last_intent")
 
         if selected_area in self.goals:
-
             return selected_area
 
         return None
 
-    # --------------------------------------------------
     # DISPLAY AREA NAME
-    # --------------------------------------------------
 
     def get_area_name(self, area):
-
         return self.AREA_NAMES.get(
             area,
             area.title() if area else "Unknown"
         )
 
-    # --------------------------------------------------
     # WHY QUESTION DETECTION
-    # --------------------------------------------------
 
     def is_why_question(self, message):
-
         return (
             "why" in message
             or "explain reasoning" in message
             or "explain why" in message
         )
 
-    # --------------------------------------------------
     # NEGATIVE READINESS QUESTION
-    # --------------------------------------------------
 
     def is_negative_readiness_question(self, message):
-
         return bool(
-            re.search(
-                r"\bnot\b|\bnever\b",
-                message
-            )
+            re.search(r"\bnot\b|\bnever\b", message)
         )
 
-    # --------------------------------------------------
     # MAIN DIALOGUE PROCESSING
-    # --------------------------------------------------
 
     def process_message(self, message):
 
-        original_message = (
-            message or ""
-        ).strip()
+        original_message = (message or "").strip()
 
         if not original_message:
-
             return (
                 "Please enter a question "
                 "or tell me which topic you have learned."
             )
 
         message = original_message.lower()
-
         intent = recognize_intent(message)
+        detected_area = self.detect_area(message)
 
-        detected_area = self.detect_area(
-            message
-        )
+        # HANDLE GREETINGS
 
-        # ----------------------------------------------
+        if intent == "greeting":
+            return (
+                "Hello! Welcome to the Career Guidance Chatbot. "
+                "I can help you with Java, DSA, SQL, Aptitude, "
+                "Interview and Resume preparation. "
+                "What would you like help with?"
+            )
+
         # HANDLE WHY / EXPLANATION QUESTIONS
-        # ----------------------------------------------
 
         if self.is_why_question(message):
-
             area = (
                 detected_area
                 if detected_area in self.goals
@@ -524,12 +291,9 @@ class DialogueManager:
             )
 
             if area in self.goals:
-
                 return self.explain_readiness(
                     area,
-                    negative=self.is_negative_readiness_question(
-                        message
-                    ),
+                    negative=self.is_negative_readiness_question(message),
                 )
 
             return (
@@ -537,15 +301,9 @@ class DialogueManager:
                 "Java, DSA, SQL, Aptitude, Interview or Resume."
             )
 
-        # ----------------------------------------------
         # PLACEMENT GUIDANCE
-        # ----------------------------------------------
 
-        if (
-            intent == "career"
-            or detected_area == "career"
-        ):
-
+        if intent == "career" or detected_area == "career":
             self.pending_question = "placement_area"
 
             return (
@@ -553,25 +311,18 @@ class DialogueManager:
                 "Java, DSA, SQL, Aptitude, Interview or Resume?"
             )
 
-        # ----------------------------------------------
         # USER SELECTS AREA AFTER PLACEMENT PROMPT
-        # ----------------------------------------------
 
         if self.pending_question == "placement_area":
-
             selected_area = detected_area
 
             if selected_area not in self.goals:
-
                 return (
                     "Please choose Java, DSA, SQL, Aptitude, "
                     "Interview or Resume."
                 )
 
-            self.context["last_intent"] = (
-                selected_area
-            )
-
+            self.context["last_intent"] = selected_area
             self.pending_question = "skills"
 
             return (
@@ -580,27 +331,29 @@ class DialogueManager:
                 "Tell me the topics you have learned so far."
             )
 
-        # ----------------------------------------------
         # DETECT SKILLS
-        # ----------------------------------------------
 
-        detected_skills = self.add_student_facts(
-            message
-        )
+        detected_skills = self.add_student_facts(message)
 
-        # ----------------------------------------------
-        # DIRECT AREA SELECTION
-        # ----------------------------------------------
+        # HANDLE TECHNICAL INTERVIEW RESPONSE
+        # This must come before direct area selection.
 
         if (
-            detected_area in self.goals
-            and not detected_skills
+            self.pending_question == "skills"
+            and self.context.get("last_intent") == "interview"
         ):
 
-            self.context["last_intent"] = (
-                detected_area
-            )
+            if all(
+                self.contains_phrase(message, area)
+                for area in ["java", "dsa", "sql"]
+            ):
+                self.pending_question = None
+                return self.assess_readiness("interview")
 
+        # DIRECT AREA SELECTION
+
+        if detected_area in self.goals and not detected_skills:
+            self.context["last_intent"] = detected_area
             self.pending_question = "skills"
 
             return (
@@ -609,25 +362,15 @@ class DialogueManager:
                 "Tell me the topics you have learned so far."
             )
 
-        # ----------------------------------------------
         # PROCESS SKILL INPUT
-        # ----------------------------------------------
 
         if detected_skills:
-
-            area = self.detect_skill_area(
-                detected_skills
-            )
+            area = self.detect_skill_area(detected_skills)
 
             if area:
-
                 self.context["last_intent"] = area
-
                 self.pending_question = None
-
-                return self.assess_readiness(
-                    area
-                )
+                return self.assess_readiness(area)
 
             return (
                 "I recognized those skills, but I'm not sure "
@@ -636,30 +379,22 @@ class DialogueManager:
                 "Interview or Resume."
             )
 
-        # ----------------------------------------------
         # HANDLE AREA WHILE EXPECTING SKILLS
-        # ----------------------------------------------
 
         if (
             self.pending_question == "skills"
             and detected_area in self.goals
         ):
-
-            self.context["last_intent"] = (
-                detected_area
-            )
+            self.context["last_intent"] = detected_area
 
             return (
                 f"Please tell me the topics you have learned "
                 f"in {self.get_area_name(detected_area)}."
             )
 
-        # ----------------------------------------------
         # OTHER RECOGNIZED INTENTS
-        # ----------------------------------------------
 
         if intent != "unknown":
-
             self.context["last_intent"] = intent
 
             return (
@@ -668,65 +403,41 @@ class DialogueManager:
                 "What would you like to know?"
             )
 
-        # ----------------------------------------------
         # CONTEXT-BASED FOLLOW-UP
-        # ----------------------------------------------
 
-        last_intent = self.context.get(
-            "last_intent"
-        )
+        last_intent = self.context.get("last_intent")
 
         follow_up_words = [
-            "next",
-            "more",
-            "continue",
-            "that",
-            "it",
+            "next", "more", "continue", "that", "it",
         ]
 
         if (
             last_intent
-            and any(
-                word in message
-                for word in follow_up_words
-            )
+            and any(word in message for word in follow_up_words)
         ):
-
             return (
                 f"We were discussing "
                 f"{self.get_area_name(last_intent)}. "
                 "What would you like to know next?"
             )
 
-        # ----------------------------------------------
         # UNKNOWN QUERY
-        # ----------------------------------------------
 
         return (
             "Could you please explain your question "
             "in more detail?"
         )
 
-    # --------------------------------------------------
     # READINESS ASSESSMENT
-    # --------------------------------------------------
 
     def assess_readiness(self, area):
 
-        goal_name = self.goals.get(
-            area
-        )
+        goal_name = self.goals.get(area)
 
         if not goal_name:
+            return "I cannot assess that area yet."
 
-            return (
-                "I cannot assess that area yet."
-            )
-
-        goal = (
-            goal_name,
-            self.student,
-        )
+        goal = (goal_name, self.student)
 
         inferred_facts = forward_chain(
             self.student_facts,
@@ -739,29 +450,20 @@ class DialogueManager:
             RULES,
         )
 
-        area_name = self.get_area_name(
-            area
-        )
+        area_name = self.get_area_name(area)
 
         if is_ready:
-
             return (
                 "Based on the skills you provided, "
                 f"you meet the defined {area_name} "
                 "readiness rules."
             )
 
-        missing_skills = self.get_missing_skills(
-            area
-        )
+        missing_skills = self.get_missing_skills(area)
 
         if missing_skills:
-
             missing_text = ", ".join(
-                self.skill_names.get(
-                    skill,
-                    skill,
-                )
+                self.skill_names.get(skill, skill)
                 for skill in missing_skills
             )
 
@@ -778,64 +480,43 @@ class DialogueManager:
             "Let's identify the missing skills."
         )
 
-    # --------------------------------------------------
     # GET REQUIRED SKILLS FROM RULES
-    # --------------------------------------------------
 
     def get_required_skills(self, area):
 
-        goal_name = self.goals.get(
-            area
-        )
+        goal_name = self.goals.get(area)
 
         if not goal_name:
-
             return []
 
         required_skills = []
 
-        def collect_skills(
-            current_goal,
-            visited=None,
-        ):
+        def collect_skills(current_goal, visited=None):
 
             if visited is None:
-
                 visited = set()
 
             if current_goal in visited:
-
                 return
 
-            visited.add(
-                current_goal
-            )
+            visited.add(current_goal)
 
             matching_rule = None
 
             for rule in RULES:
-
                 head = tuple(
-                    self.student
-                    if item == "?student"
-                    else item
+                    self.student if item == "?student" else item
                     for item in rule["head"]
                 )
 
                 if head == current_goal:
-
                     matching_rule = rule
-
                     break
 
             if matching_rule:
-
                 for condition in matching_rule["body"]:
-
                     actual_condition = tuple(
-                        self.student
-                        if item == "?student"
-                        else item
+                        self.student if item == "?student" else item
                         for item in condition
                     )
 
@@ -844,107 +525,53 @@ class DialogueManager:
                         visited.copy(),
                     )
 
-            elif (
-                current_goal
-                and current_goal[0] == "knows"
-            ):
-
+            elif current_goal and current_goal[0] == "knows":
                 skill = current_goal[2]
 
                 if skill not in required_skills:
+                    required_skills.append(skill)
 
-                    required_skills.append(
-                        skill
-                    )
-
-        collect_skills(
-            (
-                goal_name,
-                self.student,
-            )
-        )
+        collect_skills((goal_name, self.student))
 
         return required_skills
 
-    # --------------------------------------------------
     # GET MISSING SKILLS
-    # --------------------------------------------------
 
     def get_missing_skills(self, area):
 
-        required_skills = self.get_required_skills(
-            area
-        )
-
+        required_skills = self.get_required_skills(area)
         missing_skills = []
 
         for skill in required_skills:
-
-            fact = (
-                "knows",
-                self.student,
-                skill,
-            )
+            fact = ("knows", self.student, skill)
 
             if fact not in self.student_facts:
-
-                missing_skills.append(
-                    skill
-                )
+                missing_skills.append(skill)
 
         return missing_skills
 
-    # --------------------------------------------------
     # READINESS EXPLANATION
-    # --------------------------------------------------
 
-    def explain_readiness(
-        self,
-        area,
-        negative=False,
-    ):
+    def explain_readiness(self, area, negative=False):
 
-        goal_name = self.goals.get(
-            area
-        )
+        goal_name = self.goals.get(area)
 
         if not goal_name:
+            return "No explanation is available."
 
-            return (
-                "No explanation is available."
-            )
-
-        area_name = self.get_area_name(
-            area
-        )
-
-        required_skills = self.get_required_skills(
-            area
-        )
+        area_name = self.get_area_name(area)
+        required_skills = self.get_required_skills(area)
 
         learned_skills = []
-
         missing_skills = []
 
         for skill in required_skills:
-
-            fact = (
-                "knows",
-                self.student,
-                skill,
-            )
+            fact = ("knows", self.student, skill)
 
             if fact in self.student_facts:
-
-                learned_skills.append(
-                    skill
-                )
-
+                learned_skills.append(skill)
             else:
-
-                missing_skills.append(
-                    skill
-                )
+                missing_skills.append(skill)
 
         inferred_facts = forward_chain(
             self.student_facts,
@@ -952,17 +579,12 @@ class DialogueManager:
         )
 
         is_ready = backward_chain(
-            (
-                goal_name,
-                self.student,
-            ),
+            (goal_name, self.student),
             inferred_facts,
             RULES,
         )
 
-        # ----------------------------------------------
         # STUDENT IS READY
-        # ----------------------------------------------
 
         if is_ready and not negative:
 
@@ -974,7 +596,6 @@ class DialogueManager:
             )
 
             for skill in learned_skills:
-
                 response += (
                     f"✓ You have learned "
                     f"{self.skill_names.get(skill, skill)}.\n"
@@ -988,9 +609,7 @@ class DialogueManager:
 
             return response
 
-        # ----------------------------------------------
         # STUDENT IS NOT READY OR ASKS NEGATIVE QUESTION
-        # ----------------------------------------------
 
         response = (
             f"You do not meet all the defined "
@@ -999,21 +618,18 @@ class DialogueManager:
         )
 
         for skill in learned_skills:
-
             response += (
                 f"✓ {self.skill_names.get(skill, skill)} "
                 "- Completed\n"
             )
 
         for skill in missing_skills:
-
             response += (
                 f"✗ {self.skill_names.get(skill, skill)} "
                 "- Not yet reported\n"
             )
 
         if negative and is_ready:
-
             response += (
                 "\nThe knowledge base currently considers "
                 "you ready based on the facts stored. "
@@ -1022,7 +638,6 @@ class DialogueManager:
             )
 
         else:
-
             response += (
                 "\nFocus on the missing topics and tell me "
                 "when you have completed them."

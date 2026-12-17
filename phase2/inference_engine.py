@@ -1,21 +1,21 @@
 
-# Phase 2 - Career Guidance Chatbot
-# Inference Engine
+# ==========================================================
+# AI CAREER GUIDANCE AND PLACEMENT CHATBOT
+# PHASE 2 - INFERENCE ENGINE
+# ==========================================================
 
-# Phase 2 - AI Career Guidance and Placement Chatbot
-# Inference Engine
 
-# --------------------------------------------------
-# 1. Check whether a term is a variable
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 1. CHECK WHETHER A TERM IS A VARIABLE
+# ----------------------------------------------------------
 
 def is_variable(term):
     return isinstance(term, str) and term.startswith("?")
 
 
-# --------------------------------------------------
-# 2. Unification
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 2. UNIFICATION
+# ----------------------------------------------------------
 
 def unify(pattern, fact, substitutions=None):
 
@@ -32,21 +32,17 @@ def unify(pattern, fact, substitutions=None):
     pattern = resolve(pattern)
     fact = resolve(fact)
 
-    # If both terms are equal
     if pattern == fact:
         return substitutions
 
-    # Variable on the left
     if is_variable(pattern):
         substitutions[pattern] = fact
         return substitutions
 
-    # Variable on the right
     if is_variable(fact):
         substitutions[fact] = pattern
         return substitutions
 
-    # Match tuples or lists
     if isinstance(pattern, (tuple, list)) and isinstance(fact, (tuple, list)):
 
         if len(pattern) != len(fact):
@@ -66,13 +62,14 @@ def unify(pattern, fact, substitutions=None):
     return None
 
 
-# --------------------------------------------------
-# 3. Substitute variables
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 3. SUBSTITUTE VARIABLES
+# ----------------------------------------------------------
 
 def substitute(expression, substitutions):
 
     if is_variable(expression):
+
         value = substitutions.get(expression, expression)
 
         if value == expression:
@@ -81,6 +78,7 @@ def substitute(expression, substitutions):
         return substitute(value, substitutions)
 
     if isinstance(expression, (tuple, list)):
+
         return tuple(
             substitute(item, substitutions)
             for item in expression
@@ -89,9 +87,9 @@ def substitute(expression, substitutions):
     return expression
 
 
-# --------------------------------------------------
-# 4. Forward Chaining
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 4. FORWARD CHAINING
+# ----------------------------------------------------------
 
 def forward_chain(facts, rules):
 
@@ -147,9 +145,9 @@ def forward_chain(facts, rules):
     return known_facts
 
 
-# --------------------------------------------------
-# 5. Backward Chaining
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 5. BACKWARD CHAINING
+# ----------------------------------------------------------
 
 def backward_chain(
     goal,
@@ -167,7 +165,7 @@ def backward_chain(
 
     goal = substitute(goal, substitutions)
 
-    # Check whether the goal is already a known fact
+    # Check known facts
     for fact in facts:
 
         result = unify(goal, fact, substitutions)
@@ -175,7 +173,7 @@ def backward_chain(
         if result is not None:
             return True
 
-    # Try to prove the goal using available rules
+    # Try available rules
     for rule in rules:
 
         result = unify(goal, rule["head"], substitutions)
@@ -204,22 +202,24 @@ def backward_chain(
             return True
 
     return False
-# --------------------------------------------------
-# 6. Explanation / Proof Trace
-# --------------------------------------------------
+
+
+# ----------------------------------------------------------
+# 6. EXPLANATION / PROOF TRACE
+# ----------------------------------------------------------
 
 def explain_goal(goal, facts, rules, depth=0):
 
     indent = "  " * depth
 
-    # Check whether the goal is already a known fact
     for fact in facts:
+
         substitutions = unify(goal, fact)
 
         if substitutions is not None:
+
             return indent + f"Fact found: {fact}"
 
-    # Try to prove the goal using rules
     for rule in rules:
 
         substitutions = unify(goal, rule["head"])
@@ -229,7 +229,8 @@ def explain_goal(goal, facts, rules, depth=0):
 
         explanation = [
             indent + f"To prove: {goal}",
-            indent + f"Using rule: {rule['head']}"
+            indent + f"Using rule: {rule['head']}",
+            indent + f"Substitution: {substitutions}"
         ]
 
         all_proved = True
@@ -257,96 +258,313 @@ def explain_goal(goal, facts, rules, depth=0):
     return None
 
 
-# --------------------------------------------------
-# 6. Testing the Inference Engine
-# --------------------------------------------------
+# ----------------------------------------------------------
+# 7. PROOF TREE WITH SUBSTITUTIONS AND MISSING FACTS
+# ----------------------------------------------------------
 
+def trace_goal(goal, facts, rules, depth=0):
+
+    indent = "  " * depth
+
+    # Check whether the goal is already a known fact
+    for fact in facts:
+
+        substitutions = unify(goal, fact)
+
+        if substitutions is not None:
+
+            return True, [
+                indent + f"Fact found: {fact}",
+                indent + f"Unification: {substitutions}"
+            ]
+
+    # Try to prove the goal using rules
+    for rule in rules:
+
+        substitutions = unify(goal, rule["head"])
+
+        if substitutions is None:
+            continue
+
+        explanation = [
+            indent + f"Goal: {goal}",
+            indent + f"Applied rule: {rule['head']}",
+            indent + f"Substitution: {substitutions}"
+        ]
+
+        all_proved = True
+
+        for condition in rule["body"]:
+
+            condition = substitute(condition, substitutions)
+
+            proved, child_trace = trace_goal(
+                condition,
+                facts,
+                rules,
+                depth + 1
+            )
+
+            explanation.extend(child_trace)
+
+            if not proved:
+                all_proved = False
+
+        if all_proved:
+            return True, explanation
+
+        explanation.append(
+            indent + "Required conditions are not fully satisfied."
+        )
+
+        return False, explanation
+
+    return False, [
+        indent + f"Missing fact: {goal}"
+    ]
+
+
+# ----------------------------------------------------------
+# 8. HUMAN-READABLE DISPLAY
+# ----------------------------------------------------------
+
+TOPIC_NAMES = {
+
+    "java_oops": "Java OOP Concepts",
+    "collections": "Java Collections",
+
+    "arrays": "Arrays",
+    "strings": "Strings",
+    "linked_lists": "Linked Lists",
+
+    "select_queries": "SQL SELECT Queries",
+    "joins": "SQL JOIN Operations"
+}
+
+
+def show_readable_result(
+    name,
+    area,
+    topics,
+    facts,
+    rules
+):
+
+    if area == "Java":
+        goal = ("java_ready", name)
+
+    elif area == "DSA":
+        goal = ("dsa_ready", name)
+
+    else:
+        print("Unsupported assessment area.")
+        return
+
+    print("\n")
+    print("=" * 60)
+    print(f"QUERY: Is {name} ready in {area}?")
+    print("=" * 60)
+
+    # Display skill information
+    print("\nSKILL ASSESSMENT")
+
+    for topic in topics:
+
+        label = TOPIC_NAMES.get(
+            topic,
+            topic.replace("_", " ").title()
+        )
+
+        known = ("knows", name, topic) in facts
+
+        if known:
+            print(f"[YES] {label}: Known")
+        else:
+            print(f"[NO]  {label}: Missing")
+
+    # Run both reasoning methods
+    forward_results = forward_chain(facts, rules)
+
+    forward_answer = goal in forward_results
+
+    backward_answer = backward_chain(
+        goal,
+        facts,
+        rules
+    )
+
+    # Generate proof tree
+    proved, proof = trace_goal(
+        goal,
+        facts,
+        rules
+    )
+
+    # Display reasoning results
+    print("\nREASONING RESULTS")
+    print("-" * 60)
+
+    print(
+        "Forward Chaining:",
+        "YES - Readiness derived"
+        if forward_answer
+        else "NO - Readiness not derived"
+    )
+
+    print(
+        "Backward Chaining:",
+        "YES - Goal proved"
+        if backward_answer
+        else "NO - Goal could not be proved"
+    )
+
+    # Display proof tree
+    print("\nPROOF TREE")
+    print("-" * 60)
+
+    for line in proof:
+        print(line)
+
+    # Display final result
+    print("\nFINAL RESULT")
+    print("-" * 60)
+
+    if proved and forward_answer and backward_answer:
+
+        print(
+            f"YES! {name} meets the defined "
+            f"{area} readiness rules."
+        )
+
+    else:
+
+        print(
+            f"NO. {name} does not yet meet all "
+            f"the defined {area} readiness rules."
+        )
+
+    print("=" * 60)
+
+
+# ==========================================================
+# 9. TESTING THE INFERENCE ENGINE
+# ==========================================================
 
 if __name__ == "__main__":
 
     from phase2.knowledge_base import RULES
+
+    # ------------------------------------------------------
+    # Rahul's known skills
+    # ------------------------------------------------------
 
     student_facts = [
 
         # Java
         ("knows", "Rahul", "java_oops"),
         ("knows", "Rahul", "collections"),
-        ("knows", "Rahul", "variables"),
-        ("knows", "Rahul", "loops"),
-        ("knows", "Rahul", "methods"),
-        ("knows", "Rahul", "exception_handling"),
 
         # DSA
         ("knows", "Rahul", "arrays"),
         ("knows", "Rahul", "strings"),
         ("knows", "Rahul", "linked_lists"),
+
+        # SQL
+        ("knows", "Rahul", "select_queries"),
+        ("knows", "Rahul", "joins"),
+
+        # Additional skills
+        ("knows", "Rahul", "variables"),
+        ("knows", "Rahul", "loops"),
+        ("knows", "Rahul", "methods"),
+        ("knows", "Rahul", "exception_handling"),
+
         ("knows", "Rahul", "stacks"),
         ("knows", "Rahul", "queues"),
         ("knows", "Rahul", "trees"),
         ("knows", "Rahul", "graphs"),
 
-        # SQL
-        ("knows", "Rahul", "select_queries"),
-        ("knows", "Rahul", "joins"),
         ("knows", "Rahul", "subqueries"),
         ("knows", "Rahul", "group_by"),
 
-        # Aptitude
         ("knows", "Rahul", "percentages"),
         ("knows", "Rahul", "profit_loss"),
         ("knows", "Rahul", "time_work"),
+
         ("knows", "Rahul", "logical_reasoning"),
         ("knows", "Rahul", "verbal_reasoning"),
 
-        # Interview
         ("knows", "Rahul", "communication"),
         ("knows", "Rahul", "self_introduction"),
 
-        # Resume and placement
         ("knows", "Rahul", "projects"),
         ("knows", "Rahul", "technical_skills"),
         ("knows", "Rahul", "education_details"),
         ("knows", "Rahul", "problem_solving")
     ]
 
-    # Explanation Test
-    print("\nExplanation Test:")
+    # ------------------------------------------------------
+    # Priya knows only Arrays
+    # ------------------------------------------------------
 
-    goal = ("technical_interview_ready", "Rahul")
-
-    explanation = explain_goal(goal, student_facts, RULES)
-
-    if explanation:
-        print(explanation)
-    else:
-        print("No explanation found.")
-
-    # Forward Chaining Test
-    print("\nForward Chaining Results:")
-
-    results = forward_chain(student_facts, RULES)
-
-    for fact in results:
-        print(fact)
-
-    # Backward Chaining Test
-    print("\nBackward Chaining Results:")
-
-    test_goals = [
-        ("java_ready", "Rahul"),
-        ("advanced_dsa_ready", "Rahul"),
-        ("technical_interview_ready", "Rahul"),
-        ("resume_ready", "Rahul")
+    priya_facts = [
+        ("knows", "Priya", "arrays")
     ]
 
-    for goal in test_goals:
-        result = backward_chain(goal, student_facts, RULES)
-        print(goal, ":", result)
+    all_facts = student_facts + priya_facts
 
-    # Negative Test
-    print("\nNegative Test:")
+    # ------------------------------------------------------
+    # Project heading
+    # ------------------------------------------------------
 
-    goal = ("java_ready", "Priya")
-    result = backward_chain(goal, student_facts, RULES)
+    print("\n")
+    print("*" * 60)
+    print("       AI CAREER GUIDANCE AND PLACEMENT CHATBOT")
+    print("                  PHASE 2")
+    print("              REASONING REPORT")
+    print("*" * 60)
 
-    print("Is Priya Java-ready?", result)
+    # ------------------------------------------------------
+    # Query 1: Java readiness - YES
+    # ------------------------------------------------------
+
+    show_readable_result(
+        "Rahul",
+        "Java",
+        ["java_oops", "collections"],
+        all_facts,
+        RULES
+    )
+
+    # ------------------------------------------------------
+    # Query 2: DSA readiness - YES
+    # ------------------------------------------------------
+
+    show_readable_result(
+        "Rahul",
+        "DSA",
+        ["arrays", "strings", "linked_lists"],
+        all_facts,
+        RULES
+    )
+
+    # ------------------------------------------------------
+    # Query 3: DSA readiness - NO
+    # ------------------------------------------------------
+
+    show_readable_result(
+        "Priya",
+        "DSA",
+        ["arrays", "strings", "linked_lists"],
+        all_facts,
+        RULES
+    )
+
+    # ------------------------------------------------------
+    # Completion message
+    # ------------------------------------------------------
+
+    print("\n")
+    print("*" * 60)
+    print("       ALL THREE TESTS COMPLETED")
+    print("*" * 60)
